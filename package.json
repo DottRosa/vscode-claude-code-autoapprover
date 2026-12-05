@@ -1,0 +1,100 @@
+{
+  "name": "claude-code-autoapprover",
+  "displayName": "Claude Code AutoApprover",
+  "description": "Approve Claude Code permission requests from a sidebar shared by every VS Code window, with a time-limited AUTO mode.",
+  "version": "0.1.0",
+  "publisher": "dottrosa",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DottRosa/vscode-claude-code-autoapprover.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "claude",
+    "claude code",
+    "permissions",
+    "hooks"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "claudeAutoApprover",
+          "title": "Claude AutoApprover",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "claudeAutoApprover": [
+        {
+          "type": "webview",
+          "id": "claudeAutoApprover.sidebar",
+          "name": "Approvals"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "claudeAutoApprover.arm",
+        "title": "ARM",
+        "category": "Claude AutoApprover"
+      },
+      {
+        "command": "claudeAutoApprover.disarm",
+        "title": "DISARM",
+        "category": "Claude AutoApprover"
+      },
+      {
+        "command": "claudeAutoApprover.installHooks",
+        "title": "Install Claude Code Hooks",
+        "category": "Claude AutoApprover"
+      },
+      {
+        "command": "claudeAutoApprover.uninstallHooks",
+        "title": "Uninstall Claude Code Hooks",
+        "category": "Claude AutoApprover"
+      }
+    ],
+    "configuration": {
+      "title": "Claude AutoApprover",
+      "properties": {
+        "claudeAutoApprover.defaultArmMinutes": {
+          "type": "number",
+          "default": 480,
+          "minimum": 1,
+          "description": "Minutes proposed by the ARM command for AUTO mode."
+        },
+        "claudeAutoApprover.nodePath": {
+          "type": "string",
+          "default": "",
+          "description": "Absolute path of the Node.js binary that runs the Claude Code hook. Empty: detected automatically, falling back to the Node.js runtime bundled with VS Code."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "test": "npm run compile && node --test test/*.test.js",
+    "package": "npm run compile && vsce package --no-dependencies --skip-license"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "@types/vscode": "~1.85.0",
+    "@vscode/vsce": "^2.21.1",
+    "typescript": "^5.4.0"
+  },
+  "overrides": {
+    "cheerio": "1.0.0-rc.12"
+  }
+}
